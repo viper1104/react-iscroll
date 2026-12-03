@@ -115,6 +115,11 @@ export default class ReactIScroll extends React.Component {
     this.withIScroll(iScrollInstance => iScrollInstance.refresh())
   }
 
+  // The element iScroll scrolls: the component's DOM for code that cannot use findDOMNode (removed in React 19)
+  getRootElement() {
+    return this._node
+  }
+
   _performInitializeIScroll() {
     const { iScroll, options } = this.props
 
